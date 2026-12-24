@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Merry Christmas Heo nn 🎄✨</title>
+  <meta name="description" content="Món quà Giáng sinh 3D lãng mạn dành tặng Heo nn tuổi 21" />
+  <meta name="theme-color" content="#05030d" />
+
+  <!-- Cute youthful Vietnamese-supported Google Fonts (same Mali font vibe as Harumi Gifts Box) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Mali:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink: #ff75b5;
+      --cyan: #7ee8ff;
+      --gold: #ffd670;
+      --rose: #ff477e;
+      --glass-bg: rgba(14, 10, 28, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.16);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 35%, #120922 0%, #060410 55%, #020107 100%);
+      font-family: 'Quicksand', 'Mali', sans-serif;
+      color: #fff;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #scene-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      cursor: grab;
+    }
+
+    #scene-container:active {
+      cursor: grabbing;
+    }
+
+    /* Tap sparkle overlay canvas */
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* ================= INTRO GIFT OVERLAY ================= */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 45%, rgba(28, 12, 42, 0.62) 0%, rgba(5, 3, 14, 0.84) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+    }
+
+    #intro-overlay.hidden {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-card {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      padding: 36px 26px 32px;
+      border-radius: 28px;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(255, 117, 181, 0.14), rgba(14, 10, 30, 0.78) 45%, rgba(126, 232, 255, 0.11));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(255, 117, 181, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      animation: floatCard 4s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--gold);
+      background: rgba(255, 214, 112, 0.12);
+      border: 1px solid rgba(255, 214, 112, 0.32);
+      margin-bottom: 18px;
+    }
+
+    .gift-icon-wrap {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 18px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 117, 181, 0.35), rgba(255, 71, 126, 0.12));
+      border: 1px solid rgba(255, 180, 215, 0.35);
+      box-shadow: 0 0 32px rgba(255, 105, 175, 0.38);
+      animation: giftPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes giftPulse {
+      0%, 100% { transform: scale(1) rotate(-2deg); box-shadow: 0 0 24px rgba(255, 105, 175, 0.35); }
+      50% { transform: scale(1.06) rotate(2deg); box-shadow: 0 0 42px rgba(255, 117, 181, 0.65); }
+    }
+
+    .intro-title {
+      font-family: 'Mali', cursive;
+      font-size: clamp(26px, 6.5vw, 33px);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 14px rgba(255, 117, 181, 0.4));
+    }
+
+    .grad-text {
+      background: linear-gradient(90deg, #ff99cc 0%, #fff2c6 50%, #99ecff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .emoji-raw {
+      -webkit-text-fill-color: initial;
+      background: none;
+    }
+
+    .intro-sub {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: rgba(255, 245, 252, 0.86);
+      margin-bottom: 26px;
+      padding: 0 4px;
+    }
+
+    .open-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 999px;
+      font-family: 'Mali', cursive;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff477e 0%, #ff75b5 50%, #ff9a62 100%);
+      background-size: 200% 200%;
+      box-shadow:
+        0 10px 28px rgba(255, 71, 126, 0.45),
+        0 0 24px rgba(255, 117, 181, 0.45);
+      animation: gradientShift 3.5s ease infinite;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 36px rgba(255, 71, 126, 0.6), 0 0 34px rgba(255, 154, 198, 0.6);
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .intro-hint {
+      margin-top: 15px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    /* ================= TOP GESTURE HINT ================= */
+    #gesture-hint {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      max-width: calc(100vw - 28px);
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(12, 8, 24, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 12px;
+      color: rgba(255, 245, 252, 0.88);
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    #gesture-hint.visible {
+      opacity: 1;
+    }
+
+    /* ================= FLOATING BOTTOM DOCK ================= */
+    #hud-dock {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    #hud-dock.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #hud-dock.clean-hidden {
+      opacity: 0;
+      transform: translateX(-50%) translateY(24px);
+      pointer-events: none;
+    }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .hud-btn:hover {
+      background: rgba(255, 117, 181, 0.22);
+      border-color: rgba(255, 160, 208, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .hud-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hud-btn.icon-only {
+      width: 36px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .hud-btn.highlight {
+      background: linear-gradient(135deg, rgba(255, 71, 126, 0.42), rgba(255, 148, 194, 0.28));
+      border-color: rgba(255, 148, 194, 0.48);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      border-radius: 2px;
+      background: var(--pink);
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .playing .eq-bars span:nth-child(1) { animation: eq1 0.8s ease-in-out infinite; }
+    .playing .eq-bars span:nth-child(2) { animation: eq2 0.65s ease-in-out infinite; }
+    .playing .eq-bars span:nth-child(3) { animation: eq3 0.9s ease-in-out infinite; }
+
+    @keyframes eq1 { 0%,100% { height: 4px; } 50% { height: 12px; } }
+    @keyframes eq2 { 0%,100% { height: 11px; } 50% { height: 4px; } }
+    @keyframes eq3 { 0%,100% { height: 5px; } 50% { height: 10px; } }
+
+    /* Tiny restore button when UI is hidden for TikTok / IG Story recording */
+    #restore-ui-btn {
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      right: 16px;
+      z-index: 21;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(12, 8, 24, 0.35);
+      backdrop-filter: blur(8px);
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 15px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.25s ease, transform 0.2s ease;
+    }
+
+    #restore-ui-btn.visible {
+      display: inline-flex;
+    }
+
+    /* Toast notification for track/theme switches */
+    #toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 25;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(15, 10, 30, 0.78);
+      border: 1px solid rgba(255, 214, 112, 0.3);
+      color: #fff6e5;
+      font-size: 12.5px;
+      font-weight: 600;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= LOVE LETTER MODAL ================= */
+    #letter-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(4, 2, 12, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    #letter-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .letter-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 32px 26px 26px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(46, 15, 38, 0.92), rgba(14, 10, 28, 0.95) 60%, rgba(16, 26, 46, 0.92));
+      border: 1px solid rgba(255, 214, 112, 0.35);
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.75),
+        0 0 42px rgba(255, 117, 181, 0.24);
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #letter-modal.open .letter-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .letter-close:hover {
+      background: rgba(255, 71, 126, 0.35);
+    }
+
+    .letter-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .letter-title {
+      font-family: 'Dancing Script', 'Mali', cursive;
+      font-size: clamp(28px, 7vw, 35px);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .letter-body {
+      font-family: 'Mali', cursive;
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(255, 246, 252, 0.92);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .letter-sign {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+      text-align: right;
+      font-family: 'Mali', cursive;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ff99cc;
+    }
+
+    .letter-back-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 71, 126, 0.85), rgba(255, 117, 181, 0.85));
+      color: #fff;
+      font-family: 'Mali', cursive;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 71, 126, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .letter-back-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 480px) {
+      .hud-btn .label-sm-hide {
+        display: none;
+      }
+      #hud-dock {
+        gap: 6px;
+        padding: 6px 8px;
+      }
+      .hud-btn {
+        padding: 0 11px;
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <!-- Three.js ESM Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D WebGL Scene -->
+  <div id="scene-container"></div>
+
+  <!-- 2D Interactive Tap Sparkle Canvas -->
+  <canvas id="sparkle-canvas"></canvas>
+
+  <!-- Dreamy Intro Gift Overlay (also guarantees music starts smoothly on mobile!) -->
+  <div id="intro-overlay">
+    <div class="intro-card">
+      <div class="intro-badge">❄️ Giáng Sinh 2026 • Special Gift</div>
+      <div class="gift-icon-wrap" aria-hidden="true">🎁</div>
+      <h1 class="intro-title"><span class="grad-text">Merry Christmas,<br/>Heo nn</span> <span class="emoji-raw">🎄✨</span></h1>
+      <p class="intro-sub">
+        Anh gói ghém cả một bầu trời tuyết lung linh, giai điệu Noel ấm áp và thật nhiều lời thương dành riêng cho cô gái tuổi 21 đáng yêu nhất của anh.
+      </p>
+      <button id="open-gift-btn" class="open-btn" type="button">
+        <span>✨ Mở quà Noel nha Heo nn</span>
+      </button>
+      <div class="intro-hint">🎧 Bật âm lượng lên một chút để nghe nhạc Noel nhé</div>
+    </div>
+  </div>
+
+  <!-- Subtle Gesture Hint -->
+  <div id="gesture-hint">✨ Kéo để xoay 360° • Chụm để phóng to/thu nhỏ ✨</div>
+
+  <!-- Toast Banner -->
+  <div id="toast"></div>
+
+  <!-- Minimal Glass Floating Dock -->
+  <div id="hud-dock" role="toolbar" aria-label="Điều khiển quà Noel">
+    <button id="music-toggle-btn" class="hud-btn playing" type="button" title="Bật / Tắt nhạc Noel">
+      <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="music-btn-label">Nhạc Noel</span>
+    </button>
+    <button id="next-track-btn" class="hud-btn icon-only" type="button" title="Đổi bài nhạc Noel">⏭</button>
+    <button id="letter-btn" class="hud-btn highlight" type="button" title="Đọc thư Noel gửi Heo nn">
+      <span>💌</span>
+      <span>Thư Noel</span>
+    </button>
+    <button id="theme-btn" class="hud-btn" type="button" title="Đổi màu ánh sáng Noel">
+      <span>🎨</span>
+      <span class="label-sm-hide">Đổi màu</span>
+    </button>
+    <button id="clean-mode-btn" class="hud-btn icon-only" type="button" title="Ẩn nút để quay video đẹp">🎬</button>
+  </div>
+
+  <!-- Subtle Restore Button in Clean Video Mode -->
+  <button id="restore-ui-btn" type="button" title="Hiện lại thanh điều khiển">✨</button>
+
+  <!-- Romantic Christmas Letter Modal -->
+  <div id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-heading">
+    <div class="letter-card">
+      <button id="letter-close-x" class="letter-close" type="button" aria-label="Đóng thư">✕</button>
+      <div class="letter-tag">🎄 MERRY CHRISTMAS • TUỔI 21 RẠNG RỠ</div>
+      <h2 id="letter-heading" class="letter-title"><span class="grad-text">Gửi Heo nn của anh</span> <span class="emoji-raw">💌</span></h2>
+      <div class="letter-body" id="letter-body"></div>
+      <div class="letter-sign" id="letter-sign"></div>
+      <button id="letter-back-btn" class="letter-back-btn" type="button">Quay lại bầu trời Noel ✨</button>
+    </div>
+  </div>
+
+  <!-- Optional Custom MP3 Audio (if you put a file named music.mp3 in the same folder, it plays automatically!) -->
+  <audio id="custom-audio" loop preload="auto"></audio>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+    /* =====================================================================
+     *  CẤU HÌNH QUÀ NOEL CHO HEO NN (Bạn có thể dễ dàng chỉnh sửa tại đây!)
+     * ===================================================================== */
+    const CONFIG = {
+      recipientName: 'Heo nn',
+
+      // Nếu muốn dùng bài hát MP3 riêng (ví dụ: Snowman, Last Christmas...),
+      // chỉ cần chép file music.mp3 vào cùng thư mục với file index.html này!
+      // Nếu không có file music.mp3, web tự động phát bộ nhạc Hộp Nhạc Giáng Sinh cực lãng mạn tích hợp sẵn.
+      customAudioFile: 'music.mp3',
+
+      // Các dòng chữ 3D phát sáng rơi trong không gian (trẻ trung, ngọt ngào cho cô gái tuổi 21)
+      messages: [
+        'Merry Christmas, Heo nn 🎄',
+        'Giáng sinh có Heo nn là đủ ấm rồi',
+        'Chúc Heo nn tuổi 21 luôn rạng rỡ ✨',
+        'Mùa đông lạnh lắm, lại đây anh ôm nha',
+        'Quà Noel tuyệt nhất là Heo nn ❤️',
+        'Cảm ơn Heo nn vì đã đến bên anh',
+        'Heo nn ơi, anh thương em nhiều lắm',
+        'Trời lạnh nhớ mặc ấm nha Heo nn 🧣',
+        'Ở bên Heo nn ngày nào cũng là Noel',
+        'Chỉ cần Heo nn cười là thấy Giáng sinh',
+        'Noel này và mãi sau, vẫn bên nhau nhé',
+        'Chúc công chúa Heo nn luôn bình yên ❄️',
+        'Yêu Heo nn nhất trên đời 💖',
+        'Merry Christmas my sweet Heo nn 🎅'
+      ],
+
+      // Nội dung Thư Noel (nhấn nút 💌 Thư Noel để mở)
+      letterParagraphs: [
+        'Heo nn à,',
+        'Giáng sinh năm nay trời se lạnh một chút, nên anh gói ghém cả một bầu trời tuyết trắng, ánh đèn sao lung linh và thật nhiều lời yêu thương gửi đến em.',
+        'Cảm ơn Heo nn vì đã đến bên anh, khiến những ngày bình thường nhất cũng trở nên ngọt ngào và đáng nhớ. Chúc cô gái tuổi 21 của anh luôn xinh đẹp, rạng rỡ, cười thật tươi và mãi giữ nét đáng yêu như bây giờ nhé.',
+        'Không chỉ mùa Noel này, mà thật nhiều mùa đông sau nữa, mình vẫn cùng nắm tay nhau đi qua em nha! ❤️'
+      ],
+      letterSignature: '— Giáng sinh ấm áp nhé, Heo nn của anh 🎄✨',
+
+      // 3 bộ màu ánh sáng Neon (chuyển mượt như aurora)
+      colorThemes: [
+        {
+          name: 'Noel Ngọt Ngào 🌸❄️',
+          colors: ['#ff75b5', '#7ee8ff', '#ffd670']
+        },
+        {
+          name: 'Giáng Sinh Ấm Áp 🎄✨',
+          colors: ['#ff578a', '#ffd166', '#72efdd']
+        },
+        {
+          name: 'Tuyết Trắng Mộng Mơ ❄️💜',
+          colors: ['#9ce8ff', '#d6a4ff', '#ff9ec9']
+        }
+      ]
+    };
+
+    /* Populate Love Letter Content */
+    const letterBodyEl = document.getElementById('letter-body');
+    CONFIG.letterParagraphs.forEach((p) => {
+      const el = document.createElement('p');
+      el.textContent = p;
+      letterBodyEl.appendChild(el);
+    });
+    document.getElementById('letter-sign').textContent = CONFIG.letterSignature;
+
+    /* =====================================================================
+     *  TOAST HELPER
+     * ===================================================================== */
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    /* =====================================================================
+     *  ROMANTIC CHRISTMAS MUSIC BOX & WARM PIANO SYNTHESIZER (WEB AUDIO API)
+     *  + Automatic custom music.mp3 detection!
+     * ===================================================================== */
+    const NOTE_MAP = {
+      C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4,
+      F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9,
+      'A#': 10, Bb: 10, B: 11
+    };
+
+    function noteToFreq(note) {
+      const m = /^([A-G][#b]?)(\d)$/.exec(note);
+      if (!m) return 440;
+      const semitone = NOTE_MAP[m[1]];
+      const octave = parseInt(m[2], 10);
+      const midi = (octave + 1) * 12 + semitone;
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    // 3 beloved romantic Christmas melodies (accurate pitch & dreamy chord progressions)
+    const CHRISTMAS_TRACKS = [
+      {
+        title: 'We Wish You a Merry Christmas (Music Box)',
+        bpm: 102,
+        // [melodyNoteOrNull, beats, optionalChordNotes]
+        events: [
+          ['D4', 1, ['G3', 'B3', 'D4']],
+          ['G4', 1, ['G3', 'B3', 'D4']], ['G4', 0.5], ['A4', 0.5], ['G4', 0.5], ['F#4', 0.5],
+          ['E4', 1, ['C3', 'G3', 'C4']], ['E4', 1], ['E4', 1],
+          ['A4', 1, ['A3', 'C#4', 'E4']], ['A4', 0.5], ['B4', 0.5], ['A4', 0.5], ['G4', 0.5],
+          ['F#4', 1, ['D3', 'A3', 'D4']], ['D4', 1], ['D4', 1],
+          ['B4', 1, ['B3', 'D#4', 'F#4']], ['B4', 0.5], ['C5', 0.5], ['B4', 0.5], ['A4', 0.5],
+          ['G4', 1, ['E3', 'B3', 'E4']], ['E4', 1], ['D4', 0.5], ['D4', 0.5],
+          ['E4', 1, ['C3', 'G3', 'C4']], ['A4', 1, ['D3', 'A3', 'C4']], ['F#4', 1],
+          ['G4', 2, ['G3', 'B3', 'D4']], ['D4', 1],
+          // Verse / Bridge ("Good tidings we bring...")
+          ['G4', 1, ['G3', 'B3', 'D4']], ['G4', 1], ['G4', 1],
+          ['F#4', 2, ['D3', 'A3', 'D4']], ['F#4', 1],
+          ['G4', 1, ['E3', 'B3', 'E4']], ['F#4', 1], ['E4', 1],
+          ['D4', 2, ['D3', 'A3', 'D4']], ['A4', 1],
+          ['B4', 1, ['G3', 'B3', 'D4']], ['A4', 1], ['G4', 1],
+          ['D5', 1, ['C3', 'G3', 'E4']], ['D4', 1], ['D4', 0.5], ['D4', 0.5],
+          ['E4', 1, ['C3', 'G3', 'C4']], ['A4', 1, ['D3', 'A3', 'C4']], ['F#4', 1],
+          ['G4', 2.5, ['G3', 'B3', 'D4']], [null, 0.5]
+        ]
+      },
+      {
+        title: 'Silent Night • Đêm Thánh Vô Cùng',
+        bpm: 76,
+        events: [
+          ['G4', 1.5, ['C3', 'G3', 'E4']], ['A4', 0.5], ['G4', 1],
+          ['E4', 3, ['C3', 'G3', 'C4']],
+          ['G4', 1.5, ['C3', 'G3', 'E4']], ['A4', 0.5], ['G4', 1],
+          ['E4', 3, ['C3', 'G3', 'C4']],
+          ['D5', 2, ['G3', 'B3', 'F4']], ['D5', 1],
+          ['B4', 3, ['G3', 'B3', 'D4']],
+          ['C5', 2, ['C3', 'G3', 'E4']], ['C5', 1],
+          ['G4', 3, ['C3', 'G3', 'E4']],
+          ['A4', 2, ['F3', 'A3', 'C4']], ['A4', 1],
+          ['C5', 1.5, ['F3', 'A3', 'C4']], ['B4', 0.5], ['A4', 1],
+          ['G4', 1.5, ['C3', 'G3', 'E4']], ['A4', 0.5], ['G4', 1],
+          ['E4', 3, ['C3', 'G3', 'C4']],
+          ['A4', 2, ['F3', 'A3', 'C4']], ['A4', 1],
+          ['C5', 1.5, ['F3', 'A3', 'C4']], ['B4', 0.5], ['A4', 1],
+          ['G4', 1.5, ['C3', 'G3', 'E4']], ['A4', 0.5], ['G4', 1],
+          ['E4', 3, ['C3', 'G3', 'C4']],
+          ['D5', 2, ['G3', 'B3', 'F4']], ['D5', 1],
+          ['F5', 1.5, ['G3', 'B3', 'D4']], ['D5', 0.5], ['B4', 1],
+          ['C5', 3, ['C3', 'G3', 'E4']],
+          ['E5', 3, ['C3', 'G3', 'C4']],
+          ['C5', 1, ['C3', 'G3', 'E4']], ['G4', 1], ['E4', 1],
+          ['G4', 1.5, ['G3', 'B3', 'F4']], ['F4', 0.5], ['D4', 1],
+          ['C4', 3.5, ['C3', 'G3', 'C4', 'E4']], [null, 0.5]
+        ]
+      },
+      {
+        title: 'Jingle Bells (Winter Waltz Box)',
+        bpm: 112,
+        events: [
+          ['E4', 1, ['C3', 'G3', 'C4']], ['E4', 1], ['E4', 2],
+          ['E4', 1, ['C3', 'G3', 'C4']], ['E4', 1], ['E4', 2],
+          ['E4', 1, ['C3', 'G3', 'C4']], ['G4', 1], ['C4', 1.5], ['D4', 0.5],
+          ['E4', 4, ['C3', 'G3', 'E4']],
+          ['F4', 1, ['F3', 'A3', 'C4']], ['F4', 1], ['F4', 1.5], ['F4', 0.5],
+          ['F4', 1, ['C3', 'G3', 'C4']], ['E4', 1], ['E4', 1], ['E4', 0.5], ['E4', 0.5],
+          ['E4', 1, ['D3', 'A3', 'D4']], ['D4', 1], ['D4', 1], ['E4', 1],
+          ['D4', 2, ['G3', 'B3', 'D4']], ['G4', 2],
+          ['E4', 1, ['C3', 'G3', 'C4']], ['E4', 1], ['E4', 2],
+          ['E4', 1, ['C3', 'G3', 'C4']], ['E4', 1], ['E4', 2],
+          ['E4', 1, ['C3', 'G3', 'C4']], ['G4', 1], ['C4', 1.5], ['D4', 0.5],
+          ['E4', 4, ['C3', 'G3', 'E4']],
+          ['F4', 1, ['F3', 'A3', 'C4']], ['F4', 1], ['F4', 1.5], ['F4', 0.5],
+          ['F4', 1, ['C3', 'G3', 'C4']], ['E4', 1], ['E4', 1], ['E4', 0.5], ['E4', 0.5],
+          ['G4', 1, ['G3', 'B3', 'D4']], ['G4', 1], ['F4', 1], ['D4', 1],
+          ['C4', 3.5, ['C3', 'G3', 'C4', 'E4']], [null, 0.5]
+        ]
+      }
+    ];
+
+    class ChristmasMusicEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.reverbNode = null;
+        this.isPlaying = false;
+        this.trackIndex = 0;
+        this.eventIndex = 0;
+        this.nextNoteTime = 0;
+        this.schedulerTimer = null;
+
+        this.usingCustomMp3 = false;
+        this.customAudioEl = document.getElementById('custom-audio');
+        this.checkCustomMp3();
+      }
+
+      async checkCustomMp3() {
+        if (!CONFIG.customAudioFile) return;
+        try {
+          const res = await fetch(CONFIG.customAudioFile, { method: 'HEAD' });
+          if (res.ok) {
+            this.customAudioEl.src = CONFIG.customAudioFile;
+            this.usingCustomMp3 = true;
+          }
+        } catch {
+          // No local music.mp3 — seamlessly use built-in Web Audio Music Box
+        }
+      }
+
+      initAudioContext() {
+        if (this.ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AudioCtx();
+
+        const compressor = this.ctx.createDynamicsCompressor();
+        compressor.threshold.value = -16;
+        compressor.ratio.value = 3;
+
+        const warmFilter = this.ctx.createBiquadFilter();
+        warmFilter.type = 'lowpass';
+        warmFilter.frequency.value = 4600;
+
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = 0.58;
+
+        // Lush dreamy stereo reverb impulse (2.5s winter hall tail)
+        this.reverbNode = this.ctx.createConvolver();
+        const sampleRate = this.ctx.sampleRate;
+        const length = Math.floor(sampleRate * 2.5);
+        const impulse = this.ctx.createBuffer(2, length, sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          for (let i = 0; i < length; i++) {
+            const decay = Math.pow(1 - i / length, 2.8);
+            data[i] = (Math.random() * 2 - 1) * decay * 0.45;
+          }
+        }
+        this.reverbNode.buffer = impulse;
+
+        const wetGain = this.ctx.createGain();
+        wetGain.gain.value = 0.48;
+        const dryGain = this.ctx.createGain();
+        dryGain.gain.value = 0.72;
+
+        this.masterGain.connect(dryGain);
+        this.masterGain.connect(this.reverbNode);
+        this.reverbNode.connect(wetGain);
+
+        dryGain.connect(warmFilter);
+        wetGain.connect(warmFilter);
+        warmFilter.connect(compressor);
+        compressor.connect(this.ctx.destination);
+      }
+
+      playMusicBoxNote(note, time, duration) {
+        if (!note || !this.ctx) return;
+        const freq = noteToFreq(note) * 2; // Shimmering upper celesta / music-box octave
+        const dur = Math.max(0.45, Math.min(duration * 1.9, 2.6));
+
+        const noteGain = this.ctx.createGain();
+        noteGain.gain.setValueAtTime(0.0001, time);
+        noteGain.gain.linearRampToValueAtTime(0.22, time + 0.012);
+        noteGain.gain.exponentialRampToValueAtTime(0.06, time + 0.25);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+        noteGain.connect(this.masterGain);
+
+        // Fundamental sine
+        const osc1 = this.ctx.createOscillator();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, time);
+        osc1.connect(noteGain);
+
+        // Delicate crystalline harmonic chime
+        const overtoneGain = this.ctx.createGain();
+        overtoneGain.gain.setValueAtTime(0.0001, time);
+        overtoneGain.gain.linearRampToValueAtTime(0.055, time + 0.008);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.0001, time + Math.min(0.42, dur * 0.45));
+        overtoneGain.connect(this.masterGain);
+
+        const osc2 = this.ctx.createOscillator();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, time);
+        osc2.connect(overtoneGain);
+
+        // Tiny metallic tine sparkle (music box realism)
+        const tineGain = this.ctx.createGain();
+        tineGain.gain.setValueAtTime(0.0001, time);
+        tineGain.gain.linearRampToValueAtTime(0.018, time + 0.004);
+        tineGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
+        tineGain.connect(this.masterGain);
+
+        const osc3 = this.ctx.createOscillator();
+        osc3.type = 'sine';
+        osc3.frequency.setValueAtTime(freq * 4.02, time);
+        osc3.connect(tineGain);
+
+        osc1.start(time);
+        osc2.start(time);
+        osc3.start(time);
+        osc1.stop(time + dur + 0.05);
+        osc2.stop(time + dur + 0.05);
+        osc3.stop(time + 0.2);
+      }
+
+      playWarmChord(chordNotes, time, beatSec) {
+        if (!chordNotes || !this.ctx) return;
+        chordNotes.forEach((n, idx) => {
+          const t = time + idx * 0.065; // Gentle romantic harp/piano roll
+          const freq = noteToFreq(n);
+          const dur = beatSec * 3.1;
+
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.062, t + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.022, t + dur * 0.55);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+          const lp = this.ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(950, t);
+
+          const osc = this.ctx.createOscillator();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+
+          osc.connect(lp);
+          lp.connect(g);
+          g.connect(this.masterGain);
+
+          osc.start(t);
+          osc.stop(t + dur + 0.06);
+        });
+      }
+
+      playOpenChime() {
+        this.initAudioContext();
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        const now = this.ctx.currentTime + 0.02;
+        ['C4', 'E4', 'G4', 'B4', 'D5'].forEach((n, i) => {
+          this.playMusicBoxNote(n, now + i * 0.075, 1.3);
+        });
+      }
+
+      scheduleLoop() {
+        if (!this.isPlaying || this.usingCustomMp3) return;
+        const track = CHRISTMAS_TRACKS[this.trackIndex];
+        const beatSec = 60 / track.bpm;
+        const lookAhead = 0.22;
+
+        while (this.nextNoteTime < this.ctx.currentTime + lookAhead) {
+          const ev = track.events[this.eventIndex];
+          const [melody, beats, chord] = ev;
+          const dur = beats * beatSec;
+
+          if (chord) this.playWarmChord(chord, this.nextNoteTime, beatSec);
+          if (melody) this.playMusicBoxNote(melody, this.nextNoteTime, dur);
+
+          this.nextNoteTime += dur;
+          this.eventIndex = (this.eventIndex + 1) % track.events.length;
+        }
+      }
+
+      start() {
+        if (this.usingCustomMp3) {
+          this.customAudioEl.play().catch(() => {});
+          this.isPlaying = true;
+          return;
+        }
+        this.initAudioContext();
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        this.nextNoteTime = this.ctx.currentTime + 0.18;
+        this.schedulerTimer = setInterval(() => this.scheduleLoop(), 60);
+      }
+
+      pause() {
+        this.isPlaying = false;
+        if (this.usingCustomMp3) {
+          this.customAudioEl.pause();
+          return;
+        }
+        clearInterval(this.schedulerTimer);
+        this.schedulerTimer = null;
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.pause();
+        } else {
+          this.start();
+        }
+        return this.isPlaying;
+      }
+
+      nextTrack() {
+        if (this.usingCustomMp3) {
+          showToast('🎵 Đang phát nhạc MP3 riêng của bạn');
+          return;
+        }
+        this.trackIndex = (this.trackIndex + 1) % CHRISTMAS_TRACKS.length;
+        this.eventIndex = 0;
+        if (this.ctx) this.nextNoteTime = this.ctx.currentTime + 0.1;
+        if (!this.isPlaying) this.start();
+        showToast('🎵 ' + CHRISTMAS_TRACKS[this.trackIndex].title);
+      }
+
+      getCurrentTitle() {
+        return this.usingCustomMp3
+          ? 'Nhạc Noel riêng'
+          : CHRISTMAS_TRACKS[this.trackIndex].title;
+      }
+    }
+
+    const musicEngine = new ChristmasMusicEngine();
+
+    /* =====================================================================
+     *  2D TAP SPARKLE BURST (HEART & SNOWFLAKE RIPPLES ON TOUCH/CLICK)
+     * ===================================================================== */
+    const sparkleCanvas = document.getElementById('sparkle-canvas');
+    const sCtx = sparkleCanvas.getContext('2d');
+    const sparkles = [];
+
+    function resizeSparkleCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sparkleCanvas.width = window.innerWidth * dpr;
+      sparkleCanvas.height = window.innerHeight * dpr;
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeSparkleCanvas();
+
+    function spawnSparkleBurst(x, y, count = 16) {
+      const symbols = ['❄️', '✨', '💖', '⭐', '🎄'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 1.6 + Math.random() * 3.8;
+        sparkles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.9,
+          alpha: 1,
+          size: 11 + Math.random() * 11,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.12,
+          symbol: symbols[Math.floor(Math.random() * symbols.length)]
+        });
+      }
+    }
+
+    function updateSparkles() {
+      if (sparkles.length === 0) return;
+      sCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const p = sparkles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.055;
+        p.alpha -= 0.022;
+        p.rot += p.vrot;
+        if (p.alpha <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+        sCtx.save();
+        sCtx.globalAlpha = Math.max(0, p.alpha);
+        sCtx.translate(p.x, p.y);
+        sCtx.rotate(p.rot);
+        sCtx.font = `${p.size}px sans-serif`;
+        sCtx.textAlign = 'center';
+        sCtx.textBaseline = 'middle';
+        sCtx.fillText(p.symbol, 0, 0);
+        sCtx.restore();
+      }
+    }
+
+    /* =====================================================================
+     *  3D THREE.JS NEON FALLING TEXT + CHRISTMAS HEARTS/SNOWFLAKES/STARS
+     * ===================================================================== */
+    const container = document.getElementById('scene-container');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x04020b, 0.0085);
+
+    const isMobile = window.innerWidth < 768;
+    const camera = new THREE.PerspectiveCamera(
+      isMobile ? 84 : 72,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      260
+    );
+    camera.position.set(isMobile ? -5 : -9, 1.5, isMobile ? 31 : 27);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    container.appendChild(renderer.domElement);
+
+    // Post-processing Neon Bloom (signature Harumi Gifts Box dreamy neon halo!)
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      isMobile ? 0.94 : 1.08, // strength
+      0.58,                   // radius
+      0.18                    // threshold
+    );
+    composer.addPass(bloomPass);
+
+    // Smooth 360° Orbit Controls
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.enableRotate = true;
+    controls.enableZoom = true;
+    controls.enablePan = true;
+    controls.minDistance = 8;
+    controls.maxDistance = 54;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.42;
+
+    let userInteracting = false;
+    let resumeAutoRotateTimer = null;
+    controls.addEventListener('start', () => {
+      userInteracting = true;
+      controls.autoRotate = false;
+      clearTimeout(resumeAutoRotateTimer);
+    });
+    controls.addEventListener('end', () => {
+      userInteracting = false;
+      resumeAutoRotateTimer = setTimeout(() => {
+        if (!userInteracting) controls.autoRotate = true;
+      }, 4500);
+    });
+
+    // Ambient + Festive Neon Lighting
+    scene.add(new THREE.AmbientLight(0xffffff, 1.15));
+    const pinkLight = new THREE.PointLight(0xff55aa, 1.6, 80);
+    pinkLight.position.set(14, 16, 12);
+    scene.add(pinkLight);
+
+    const cyanLight = new THREE.PointLight(0x66ddff, 1.3, 80);
+    cyanLight.position.set(-16, -8, 10);
+    scene.add(cyanLight);
+
+    /* ---------- 1. Soft Circular Particle Texture ---------- */
+    function createSoftDotTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, 'rgba(255,255,255,1)');
+      g.addColorStop(0.32, 'rgba(235,248,255,0.85)');
+      g.addColorStop(0.7, 'rgba(180,225,255,0.22)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    const softDotTex = createSoftDotTexture();
+
+    /* ---------- 2. Falling 3D Winter Snowfield (1,300 flakes) ---------- */
+    const SNOW_COUNT = 1300;
+    const snowPositions = new Float32Array(SNOW_COUNT * 3);
+    const snowSpeeds = new Float32Array(SNOW_COUNT);
+    const snowPhases = new Float32Array(SNOW_COUNT);
+
+    for (let i = 0; i < SNOW_COUNT; i++) {
+      snowPositions[i * 3] = (Math.random() - 0.5) * 90;
+      snowPositions[i * 3 + 1] = (Math.random() - 0.5) * 90;
+      snowPositions[i * 3 + 2] = (Math.random() - 0.5) * 80;
+      snowSpeeds[i] = 0.03 + Math.random() * 0.065;
+      snowPhases[i] = Math.random() * Math.PI * 2;
+    }
+
+    const snowGeo = new THREE.BufferGeometry();
+    snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPositions, 3));
+    const snowMat = new THREE.PointsMaterial({
+      size: 0.42,
+      map: softDotTex,
+      color: 0xeaf7ff,
+      transparent: true,
+      opacity: 0.88,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const snowPoints = new THREE.Points(snowGeo, snowMat);
+    scene.add(snowPoints);
+
+    /* ---------- 3. Distant Twinkling Warm Winter Stars (500) ---------- */
+    const STAR_COUNT = 500;
+    const starPos = new Float32Array(STAR_COUNT * 3);
+    for (let i = 0; i < STAR_COUNT; i++) {
+      const r = 55 + Math.random() * 75;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      starPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      starPos[i * 3 + 2] = r * Math.cos(phi);
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const starMat = new THREE.PointsMaterial({
+      size: 0.55,
+      map: softDotTex,
+      color: 0xffe9b5,
+      transparent: true,
+      opacity: 0.65,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const starPoints = new THREE.Points(starGeo, starMat);
+    scene.add(starPoints);
+
+    /* ---------- 4. 3D Falling & Spinning Hearts, Snowflakes, Golden Stars ---------- */
+    function createHeartGeometry() {
+      const s = new THREE.Shape();
+      s.moveTo(0, 0.3);
+      s.bezierCurveTo(0, 0.72, -0.62, 0.78, -0.62, 0.25);
+      s.bezierCurveTo(-0.62, -0.18, -0.16, -0.42, 0, -0.68);
+      s.bezierCurveTo(0.16, -0.42, 0.62, -0.18, 0.62, 0.25);
+      s.bezierCurveTo(0.62, 0.78, 0, 0.72, 0, 0.3);
+      const geo = new THREE.ExtrudeGeometry(s, {
+        depth: 0.22,
+        bevelEnabled: true,
+        bevelSegments: 4,
+        steps: 1,
+        bevelSize: 0.08,
+        bevelThickness: 0.08
+      });
+      geo.center();
+      return geo;
+    }
+
+    function createStarGeometry(outerR = 0.58, innerR = 0.25, points = 5) {
+      const s = new THREE.Shape();
+      for (let i = 0; i < points * 2; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = (i * Math.PI) / points - Math.PI / 2;
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+        if (i === 0) s.moveTo(x, y);
+        else s.lineTo(x, y);
+      }
+      s.closePath();
+      const geo = new THREE.ExtrudeGeometry(s, {
+        depth: 0.14,
+        bevelEnabled: true,
+        bevelSegments: 2,
+        steps: 1,
+        bevelSize: 0.05,
+        bevelThickness: 0.05
+      });
+      geo.center();
+      return geo;
+    }
+
+    function createSnowflakeCrystalGeometry() {
+      // 6-pointed sharp Christmas crystal star
+      const s = new THREE.Shape();
+      const spikes = 6;
+      const outer = 0.64;
+      const inner = 0.17;
+      for (let i = 0; i < spikes * 2; i++) {
+        const r = i % 2 === 0 ? outer : inner;
+        const a = (i * Math.PI) / spikes;
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+        if (i === 0) s.moveTo(x, y);
+        else s.lineTo(x, y);
+      }
+      s.closePath();
+      const geo = new THREE.ExtrudeGeometry(s, {
+        depth: 0.07,
+        bevelEnabled: true,
+        bevelSegments: 1,
+        steps: 1,
+        bevelSize: 0.025,
+        bevelThickness: 0.025
+      });
+      geo.center();
+      return geo;
+    }
+
+    const heartGeo = createHeartGeometry();
+    const star3DGeo = createStarGeometry();
+    const crystalGeo = createSnowflakeCrystalGeometry();
+
+    const heartMat = new THREE.MeshStandardMaterial({
+      color: 0xff295c,
+      emissive: 0xff1e56,
+      emissiveIntensity: 1.35,
+      roughness: 0.25,
+      metalness: 0.15,
+      toneMapped: false
+    });
+
+    const star3DMat = new THREE.MeshStandardMaterial({
+      color: 0xffd166,
+      emissive: 0xffbe3b,
+      emissiveIntensity: 1.2,
+      roughness: 0.2,
+      metalness: 0.3,
+      toneMapped: false
+    });
+
+    const crystalMat = new THREE.MeshStandardMaterial({
+      color: 0xbaf2ff,
+      emissive: 0x70e4ff,
+      emissiveIntensity: 1.1,
+      roughness: 0.15,
+      metalness: 0.2,
+      toneMapped: false
+    });
+
+    const fallingOrnaments = [];
+    const ORNAMENT_SPECS = [
+      { count: 44, geo: heartGeo, mat: heartMat, scaleMin: 0.68, scaleMax: 1.15 },
+      { count: 32, geo: crystalGeo, mat: crystalMat, scaleMin: 0.62, scaleMax: 1.05 },
+      { count: 28, geo: star3DGeo, mat: star3DMat, scaleMin: 0.58, scaleMax: 0.96 }
+    ];
+
+    ORNAMENT_SPECS.forEach((spec) => {
+      for (let i = 0; i < spec.count; i++) {
+        const mesh = new THREE.Mesh(spec.geo, spec.mat);
+        const sc = spec.scaleMin + Math.random() * (spec.scaleMax - spec.scaleMin);
+        mesh.scale.setScalar(sc);
+
+        const startX = (Math.random() - 0.5) * 66;
+        const startY = -36 + Math.random() * 98;
+        const startZ = -28 + Math.random() * 48;
+        mesh.position.set(startX, startY, startZ);
+        mesh.rotation.set(
+          Math.random() * Math.PI,
+          Math.random() * Math.PI,
+          Math.random() * Math.PI
+        );
+
+        mesh.userData = {
+          speed: 3.4 + Math.random() * 4.8,
+          rotSpeedX: (Math.random() - 0.5) * 0.015,
+          rotSpeedY: 0.012 + Math.random() * 0.022,
+          swayAmp: 0.35 + Math.random() * 0.75,
+          swayFreq: 0.4 + Math.random() * 0.6,
+          baseX: startX,
+          phase: Math.random() * Math.PI * 2
+        };
+
+        scene.add(mesh);
+        fallingOrnaments.push(mesh);
+      }
+    });
+
+    /* ---------- 5. 3D Neon Falling Vietnamese Messages (170 meshes!) ---------- */
+    const textMeshes = [];
+    const textMaterials = [];
+
+    function createNeonTextTexture(text) {
+      const c = document.createElement('canvas');
+      const ctx = c.getContext('2d');
+      const fontSize = 72;
+      const fontSpec = `700 ${fontSize}px "Mali", "Quicksand", sans-serif`;
+
+      ctx.font = fontSpec;
+      const measured = ctx.measureText(text);
+      const padX = 56;
+      const padY = 44;
+      const w = Math.ceil(measured.width + padX * 2);
+      const h = fontSize + padY * 2;
+
+      c.width = w;
+      c.height = h;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.font = fontSpec;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // Soft inner neon glow baked into texture (amplified by UnrealBloomPass)
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.9)';
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(text, w / 2, h / 2 + 2);
+
+      // Crisp bright core pass
+      ctx.shadowBlur = 4;
+      ctx.fillText(text, w / 2, h / 2 + 2);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      tex.needsUpdate = true;
+
+      return { tex, aspect: w / h };
+    }
+
+    async function buildFallingTexts() {
+      // Wait for Google Font "Mali" to finish loading (with 1.5s fallback guard)
+      if (document.fonts && document.fonts.ready) {
+        await Promise.race([
+          document.fonts.ready,
+          new Promise((resolve) => setTimeout(resolve, 1500))
+        ]);
+      }
+
+      // Pre-generate textures once per unique message for silky 60fps
+      const msgAssets = CONFIG.messages.map((msg) => {
+        const { tex, aspect } = createNeonTextTexture(msg);
+        const worldHeight = 2.05;
+        const geo = new THREE.PlaneGeometry(worldHeight * aspect, worldHeight);
+        return { tex, geo };
+      });
+
+      // Create 3 shared depth-phased materials so the color wave glides smoothly across layers
+      const PHASE_GROUPS = 4;
+      const groupMats = [];
+      for (let g = 0; g < PHASE_GROUPS; g++) {
+        // One material per (message, phaseGroup) pair -> shares texture & updates color fast
+        const perMsg = msgAssets.map((asset) => {
+          const mat = new THREE.MeshBasicMaterial({
+            map: asset.tex,
+            color: new THREE.Color('#ff75b5'),
+            transparent: true,
+            opacity: 0.96,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+            toneMapped: false
+          });
+          mat.userData = { phaseOffset: (g / PHASE_GROUPS) * Math.PI * 0.65 };
+          textMaterials.push(mat);
+          return mat;
+        });
+        groupMats.push(perMsg);
+      }
+
+      // Arrange 168 glowing messages in a lush 3D grid (matching Harumi's deep spatial density)
+      const cols = 14;
+      const rows = 12;
+      let idx = 0;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const msgIndex = idx % msgAssets.length;
+          const phaseGroup = r % PHASE_GROUPS;
+          const mesh = new THREE.Mesh(
+            msgAssets[msgIndex].geo,
+            groupMats[phaseGroup][msgIndex]
+          );
+
+          // Spread cleanly across X and Z with slight organic jitter
+          const x = (c - (cols - 1) / 2) * 5.8 + (Math.random() - 0.5) * 3.2;
+          const z = (r - (rows - 1) / 2) * 4.8 - 2 + (Math.random() - 0.5) * 2.4;
+          const y = -36 + Math.random() * 98;
+
+          const scaleJitter = 0.85 + Math.random() * 0.34;
+          mesh.scale.setScalar(scaleJitter);
+          mesh.position.set(x, y, z);
+
+          mesh.userData = {
+            speed: 4.3 + Math.random() * 2.7,
+            topY: 56 + Math.random() * 14,
+            bottomY: -38
+          };
+
+          scene.add(mesh);
+          textMeshes.push(mesh);
+          idx++;
+        }
+      }
+    }
+
+    buildFallingTexts();
+
+    /* =====================================================================
+     *  COLOR THEME CYCLING & ANIMATION LOOP
+     * ===================================================================== */
+    let currentThemeIndex = 0;
+    const tmpColorA = new THREE.Color();
+    const tmpColorB = new THREE.Color();
+    const resultColor = new THREE.Color();
+
+    function getThemeBlendedColor(t, phaseOffset) {
+      const palette = CONFIG.colorThemes[currentThemeIndex].colors;
+      const cycle = ((t * 0.24 + phaseOffset * 0.16) % palette.length + palette.length) % palette.length;
+      const i0 = Math.floor(cycle);
+      const i1 = (i0 + 1) % palette.length;
+      const frac = cycle - i0;
+      // Smoothstep easing for dreamy color transition
+      const smooth = frac * frac * (3 - 2 * frac);
+      tmpColorA.set(palette[i0]);
+      tmpColorB.set(palette[i1]);
+      return resultColor.copy(tmpColorA).lerp(tmpColorB, smooth);
+    }
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      // 1. Update neon text color wave & falling positions
+      for (let i = 0; i < textMaterials.length; i++) {
+        const mat = textMaterials[i];
+        mat.color.copy(getThemeBlendedColor(elapsed, mat.userData.phaseOffset));
+      }
+
+      for (let i = 0; i < textMeshes.length; i++) {
+        const m = textMeshes[i];
+        m.position.y -= m.userData.speed * dt;
+        if (m.position.y < m.userData.bottomY) {
+          m.position.y = m.userData.topY;
+        }
+      }
+
+      // 2. Update 3D falling & spinning hearts, snowflakes, golden stars
+      for (let i = 0; i < fallingOrnaments.length; i++) {
+        const o = fallingOrnaments[i];
+        const u = o.userData;
+        o.position.y -= u.speed * dt;
+        o.position.x = u.baseX + Math.sin(elapsed * u.swayFreq + u.phase) * u.swayAmp;
+        o.rotation.y += u.rotSpeedY;
+        o.rotation.x += u.rotSpeedX;
+        if (o.position.y < -40) {
+          o.position.y = 54 + Math.random() * 16;
+        }
+      }
+
+      // 3. Gentle drifting snowfall
+      const sPos = snowGeo.attributes.position.array;
+      for (let i = 0; i < SNOW_COUNT; i++) {
+        sPos[i * 3 + 1] -= snowSpeeds[i];
+        sPos[i * 3] += Math.sin(elapsed * 0.65 + snowPhases[i]) * 0.012;
+        if (sPos[i * 3 + 1] < -45) {
+          sPos[i * 3 + 1] = 45;
+          sPos[i * 3] = (Math.random() - 0.5) * 90;
+        }
+      }
+      snowGeo.attributes.position.needsUpdate = true;
+
+      // 4. Subtle starfield drift & twinkle
+      starPoints.rotation.y = elapsed * 0.012;
+      starMat.opacity = 0.55 + Math.sin(elapsed * 1.4) * 0.16;
+
+      // 5. Update 2D tap sparkles & 3D orbit controls
+      updateSparkles();
+      controls.update();
+      composer.render();
+    }
+
+    animate();
+
+    /* =====================================================================
+     *  UI INTERACTIONS & EVENT HANDLERS
+     * ===================================================================== */
+    const introOverlay = document.getElementById('intro-overlay');
+    const openGiftBtn = document.getElementById('open-gift-btn');
+    const hudDock = document.getElementById('hud-dock');
+    const gestureHint = document.getElementById('gesture-hint');
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+    const musicBtnLabel = document.getElementById('music-btn-label');
+    const nextTrackBtn = document.getElementById('next-track-btn');
+    const letterBtn = document.getElementById('letter-btn');
+    const themeBtn = document.getElementById('theme-btn');
+    const cleanModeBtn = document.getElementById('clean-mode-btn');
+    const restoreUiBtn = document.getElementById('restore-ui-btn');
+    const letterModal = document.getElementById('letter-modal');
+    const letterCloseX = document.getElementById('letter-close-x');
+    const letterBackBtn = document.getElementById('letter-back-btn');
+
+    function syncMusicButton(playing) {
+      musicToggleBtn.classList.toggle('playing', playing);
+      musicBtnLabel.textContent = playing ? 'Nhạc Noel' : 'Bật nhạc';
+    }
+
+    // Open Gift Button -> Unlock audio, chime, sparkle burst, reveal 3D scene
+    openGiftBtn.addEventListener('click', (e) => {
+      const rect = openGiftBtn.getBoundingClientRect();
+      spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+
+      musicEngine.playOpenChime();
+      musicEngine.start();
+      syncMusicButton(true);
+
+      introOverlay.classList.add('hidden');
+      hudDock.classList.add('visible');
+
+      // Show brief 360° gesture hint, then fade out cleanly
+      setTimeout(() => gestureHint.classList.add('visible'), 700);
+      setTimeout(() => gestureHint.classList.remove('visible'), 6200);
+    });
+
+    // Music Play / Pause
+    musicToggleBtn.addEventListener('click', () => {
+      const playing = musicEngine.toggle();
+      syncMusicButton(playing);
+      showToast(playing ? '🎵 Đang phát: ' + musicEngine.getCurrentTitle() : '🔇 Đã tạm dừng nhạc Noel');
+    });
+
+    // Next Christmas Track
+    nextTrackBtn.addEventListener('click', () => {
+      musicEngine.nextTrack();
+      syncMusicButton(true);
+    });
+
+    // Color Mood Switcher
+    themeBtn.addEventListener('click', () => {
+      currentThemeIndex = (currentThemeIndex + 1) % CONFIG.colorThemes.length;
+      showToast('🎨 ' + CONFIG.colorThemes[currentThemeIndex].name);
+    });
+
+    // Love Letter Modal
+    function openLetter() {
+      letterModal.classList.add('open');
+    }
+    function closeLetter() {
+      letterModal.classList.remove('open');
+    }
+
+    letterBtn.addEventListener('click', openLetter);
+    letterCloseX.addEventListener('click', closeLetter);
+    letterBackBtn.addEventListener('click', closeLetter);
+    letterModal.addEventListener('click', (e) => {
+      if (e.target === letterModal) closeLetter();
+    });
+
+    // Clean Video Mode (Hide HUD for TikTok / IG Story recording)
+    cleanModeBtn.addEventListener('click', () => {
+      hudDock.classList.add('clean-hidden');
+      restoreUiBtn.classList.add('visible');
+      showToast('🎬 Đã ẩn nút — nhấn ✨ góc phải để hiện lại');
+    });
+
+    restoreUiBtn.addEventListener('click', () => {
+      hudDock.classList.remove('clean-hidden');
+      restoreUiBtn.classList.remove('visible');
+    });
+
+    // Tap (short click without drag) anywhere on 3D canvas spawns cute Christmas sparkles
+    let pointerDownPos = null;
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (!pointerDownPos) return;
+      const dx = e.clientX - pointerDownPos.x;
+      const dy = e.clientY - pointerDownPos.y;
+      if (Math.hypot(dx, dy) < 10) {
+        spawnSparkleBurst(e.clientX, e.clientY, 14);
+      }
+      pointerDownPos = null;
+    });
+
+    // Responsive Resize
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.fov = w < 768 ? 84 : 72;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      composer.setSize(w, h);
+      bloomPass.resolution.set(w, h);
+      resizeSparkleCanvas();
+    });
+  </script>
+</body>
+</html>
